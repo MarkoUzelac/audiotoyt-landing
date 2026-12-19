@@ -120,23 +120,29 @@ footer{text-align:center;padding:50px 0;color:var(--muted);border-top:1px solid 
       <div class="price">99<small>€</small></div>
       <p>Full professional branded video · Human QA · 24–48h delivery</p>
 
-      <div style="background:#0e0e14;padding:24px;border-radius:16px;margin:24px auto;max-width:480px;text-align:left;border:1px solid #333">
-        <h3 style="margin-bottom:12px;text-align:center">Bank transfer (Revolut)</h3>
-        <p><strong>Recipient:</strong> Marko Uzelac</p>
-        <p><strong>IBAN:</strong> LT98 3250 0099 5740 1385</p>
-        <p><strong>BIC / SWIFT:</strong> REVOLT21</p>
-        <p><strong>Bank:</strong> Revolut Bank UAB<br>Konstitucijos ave. 21B, 08130, Vilnius, Lithuania</p>
-        <p style="margin-top:12px;font-size:.9rem;color:var(--muted)">Reference / message: AudioToyt + your email</p>
+      <div style="margin:32px auto;max-width:480px">
+        <a href="https://polar.sh" id="card-pay" class="cta" style="display:block;text-align:center;margin-bottom:16px">Pay with card — 99€</a>
+        <p style="font-size:.85rem;color:var(--muted);margin-bottom:24px">Secure checkout · Instant confirmation · No account needed</p>
       </div>
 
-      <form name="order" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <details style="max-width:480px;margin:0 auto 24px;background:#0e0e14;padding:20px;border-radius:16px;border:1px solid #333">
+        <summary style="cursor:pointer;font-weight:600">Or pay by bank transfer (Revolut)</summary>
+        <div style="margin-top:16px;text-align:left">
+          <p><strong>Recipient:</strong> Marko Uzelac</p>
+          <p><strong>IBAN:</strong> LT98 3250 0099 5740 1385</p>
+          <p><strong>BIC / SWIFT:</strong> REVOLT21</p>
+          <p style="margin-top:8px;font-size:.9rem;color:var(--muted)">Reference: AudioToyt + your email</p>
+        </div>
+      </details>
+
+      <form name="order" method="POST" data-netlify="true" netlify-honeypot="bot-field" style="max-width:480px;margin:0 auto">
         <input type="hidden" name="form-name" value="order">
         <p hidden><label>Don’t fill this out: <input name="bot-field"></label></p>
-        <input type="email" name="email" placeholder="Your email (so we can confirm payment)" required>
+        <input type="email" name="email" placeholder="Your email (for delivery)" required>
         <textarea name="message" placeholder="Brief description of your audio (optional)" rows="3"></textarea>
-        <button type="submit">I've sent the payment — reserve my spot</button>
+        <button type="submit">Confirm my order</button>
       </form>
-      <p style="margin-top:16px;font-size:.9rem;color:var(--muted)">After transfer, submit the form. We’ll confirm and send upload instructions.</p>
+      <p style="margin-top:16px;font-size:.9rem;color:var(--muted)">After payment, submit the form. We’ll confirm and send upload instructions.</p>
     </div>
   </div>
 </section>
