@@ -121,8 +121,31 @@ footer{text-align:center;padding:50px 0;color:var(--muted);border-top:1px solid 
       <p>Full professional branded video · Human QA · 24–48h delivery</p>
 
       <div style="margin:32px auto;max-width:480px">
-        <a href="https://polar.sh" id="card-pay" class="cta" style="display:block;text-align:center;margin-bottom:16px">Pay with card — 99€</a>
+        <a href="#" id="card-pay" class="cta" style="display:block;text-align:center;margin-bottom:16px">Pay with card — 99€</a>
         <p style="font-size:.85rem;color:var(--muted);margin-bottom:24px">Secure checkout · Instant confirmation · No account needed</p>
+        <script>
+          document.getElementById('card-pay').addEventListener('click', async (e) => {
+            e.preventDefault();
+            const btn = e.currentTarget;
+            btn.textContent = 'Redirecting…';
+            btn.style.opacity = '0.7';
+            try {
+              const res = await fetch('/.netlify/functions/create-checkout', { method: 'POST' });
+              const data = await res.json();
+              if (data.url) {
+                window.location.href = data.url;
+              } else {
+                alert('Checkout unavailable. Please use bank transfer.');
+                btn.textContent = 'Pay with card — 99€';
+                btn.style.opacity = '1';
+              }
+            } catch (err) {
+              alert('Error starting checkout. Please try bank transfer.');
+              btn.textContent = 'Pay with card — 99€';
+              btn.style.opacity = '1';
+            }
+          });
+        </script>
       </div>
 
       <details style="max-width:480px;margin:0 auto 24px;background:#0e0e14;padding:20px;border-radius:16px;border:1px solid #333">
